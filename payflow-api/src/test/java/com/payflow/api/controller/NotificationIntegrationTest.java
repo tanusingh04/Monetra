@@ -48,8 +48,7 @@ public class NotificationIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        notificationRepository.deleteAll();
-        userRepository.deleteAll();
+        com.payflow.api.support.IntegrationTestDbCleaner.clean(jdbcTemplate);
 
         alice = userRepository.save(new User("alice_notif", "alice@notif.test", "hash", UserRole.ROLE_USER));
         bob = userRepository.save(new User("bob_notif", "bob@notif.test", "hash", UserRole.ROLE_USER));

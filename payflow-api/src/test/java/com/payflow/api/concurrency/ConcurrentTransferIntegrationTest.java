@@ -45,14 +45,7 @@ public class ConcurrentTransferIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        try {
-            jdbcTemplate.execute("DROP TRIGGER IF EXISTS trg_immutable_reputation_events");
-            jdbcTemplate.execute("DELETE FROM notifications");
-            jdbcTemplate.execute("DELETE FROM reputation_events");
-            jdbcTemplate.execute("DELETE FROM user_reputation");
-        } catch (Exception ignored) {}
-        walletRepository.deleteAll();
-        userRepository.deleteAll();
+        com.payflow.api.support.IntegrationTestDbCleaner.clean(jdbcTemplate);
 
         senderUser = userRepository.save(new User("concurrent_sender", "sender@test.com", "hash", UserRole.ROLE_USER));
         receiverUser = userRepository.save(new User("concurrent_receiver", "receiver@test.com", "hash", UserRole.ROLE_USER));

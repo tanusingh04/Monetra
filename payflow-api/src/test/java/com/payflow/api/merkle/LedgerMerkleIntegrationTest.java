@@ -110,29 +110,7 @@ public class LedgerMerkleIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        try {
-            jdbcTemplate.execute("DROP TRIGGER IF EXISTS trg_immutable_fraud_proofs");
-            jdbcTemplate.execute("DROP TRIGGER IF EXISTS trg_immutable_reputation_events");
-            jdbcTemplate.execute("DROP TRIGGER IF EXISTS trg_immutable_merkle_batches");
-            jdbcTemplate.execute("DROP TRIGGER IF EXISTS trg_immutable_merkle_leaves");
-        } catch (Exception ignored) {}
-
-        leafRepository.deleteAll();
-        batchRepository.deleteAll();
-        protectedSettlementRepository.deleteAll();
-        rejectedReceiptRepository.deleteAll();
-        fraudProofRepository.deleteAll();
-        offlineTransactionRepository.deleteAll();
-        allowanceRepository.deleteAll();
-        deviceEnrollmentRepository.deleteAll();
-        outboxEventRepository.deleteAll();
-        ledgerEntryRepository.deleteAll();
-        paymentRepository.deleteAll();
-        walletRepository.deleteAll();
-        reputationEventRepository.deleteAll();
-        userReputationRepository.deleteAll();
-        notificationRepository.deleteAll();
-        userRepository.deleteAll();
+        com.payflow.api.support.IntegrationTestDbCleaner.clean(jdbcTemplate);
 
         alice = userRepository.save(new User("alice", "alice@merkle.test", "hash", UserRole.ROLE_USER));
         bob = userRepository.save(new User("bob", "bob@merkle.test", "hash", UserRole.ROLE_USER));

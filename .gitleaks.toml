@@ -1,0 +1,13 @@
+title = "Monetra / PayFlow Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow only the documented fake test-only JWT secret in application-test.yml"
+paths = [
+  '''^payflow-api/src/main/resources/application-test\.yml$''',
+]
+regexes = [
+  '''test-only-secret-not-for-production-0123456789abcdef''',
+]

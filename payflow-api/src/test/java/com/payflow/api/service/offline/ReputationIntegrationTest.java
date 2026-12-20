@@ -119,25 +119,7 @@ public class ReputationIntegrationTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        try {
-            jdbcTemplate.execute("DROP TRIGGER IF EXISTS trg_immutable_fraud_proofs");
-            jdbcTemplate.execute("DROP TRIGGER IF EXISTS trg_immutable_reputation_events");
-        } catch (Exception ignored) {}
-
-        protectedSettlementRepository.deleteAll();
-        rejectedReceiptRepository.deleteAll();
-        fraudProofRepository.deleteAll();
-        offlineTransactionRepository.deleteAll();
-        allowanceRepository.deleteAll();
-        deviceEnrollmentRepository.deleteAll();
-        outboxEventRepository.deleteAll();
-        ledgerEntryRepository.deleteAll();
-        paymentRepository.deleteAll();
-        walletRepository.deleteAll();
-        reputationEventRepository.deleteAll();
-        userReputationRepository.deleteAll();
-        notificationRepository.deleteAll();
-        userRepository.deleteAll();
+        com.payflow.api.support.IntegrationTestDbCleaner.clean(jdbcTemplate);
 
         alice = userRepository.save(new User("alice", "alice@rep.test", "hash", UserRole.ROLE_USER));
         bob = userRepository.save(new User("bob", "bob@rep.test", "hash", UserRole.ROLE_USER));

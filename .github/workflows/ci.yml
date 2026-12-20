@@ -7,53 +7,45 @@ on:
     branches: [ "main", "master" ]
 
 jobs:
+  secret-scan:
+    name: Gitleaks Secret Scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
   build-and-test:
     name: Build & Test Reactor
     runs-on: ubuntu-latest
-
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_DB: payflow_db
-          POSTGRES_USER: payflow_user
-          POSTGRES_PASSWORD: payflow_pass
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
-      redis:
-        image: redis:7-alpine
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Set up JDK 21 (Temurin)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '21'
           distribution: 'temurin'
           cache: maven
 
+      - name: Generate ephemeral CI JWT secret
+        run: |
+          echo "APP_JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+
       - name: Compile and Run Unit & Integration Tests
-        env:
-          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/payflow_db
-          SPRING_DATASOURCE_USERNAME: payflow_user
-          SPRING_DATASOURCE_PASSWORD: payflow_pass
-          SPRING_DATA_REDIS_HOST: localhost
-          SPRING_DATA_REDIS_PORT: 6379
+        # Do NOT override SPRING_DATASOURCE_* here: @ActiveProfiles("test") uses H2Dialect
+        # against in-memory H2 (PostgreSQL compatibility mode).
         run: |
           mvn clean verify -B
 

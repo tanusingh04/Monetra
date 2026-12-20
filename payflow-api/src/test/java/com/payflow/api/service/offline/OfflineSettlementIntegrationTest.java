@@ -97,24 +97,7 @@ public class OfflineSettlementIntegrationTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        try {
-            jdbcTemplate.execute("DROP TRIGGER IF EXISTS trg_immutable_fraud_proofs");
-            jdbcTemplate.execute("DROP TRIGGER IF EXISTS trg_immutable_reputation_events");
-        } catch (Exception ignored) {}
-
-        protectedSettlementRepository.deleteAll();
-        rejectedReceiptRepository.deleteAll();
-        fraudProofRepository.deleteAll();
-        offlineTransactionRepository.deleteAll();
-        allowanceRepository.deleteAll();
-        deviceEnrollmentRepository.deleteAll();
-        ledgerEntryRepository.deleteAll();
-        paymentRepository.deleteAll();
-        walletRepository.deleteAll();
-        reputationEventRepository.deleteAll();
-        userReputationRepository.deleteAll();
-        notificationRepository.deleteAll();
-        userRepository.deleteAll();
+        com.payflow.api.support.IntegrationTestDbCleaner.clean(jdbcTemplate);
 
         // 1. Create Users & Wallets
         senderUser = userRepository.save(new User("offline_sender", "sender@offline.test", "hash", UserRole.ROLE_USER));
