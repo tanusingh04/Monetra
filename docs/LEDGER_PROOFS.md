@@ -13,13 +13,13 @@ Key Architectural Highlights:
    $$\text{chain\_hash} = \text{SHA256}(\text{previous\_root\_hash} \parallel \text{root\_hash} \parallel \text{batch\_number} \parallel \text{leaf\_count})$$
    Linking back to the genesis root (64 zeros), forming an append-only verifiable ledger timeline.
 4. **Engine-Level Database Immutability**: PostgreSQL trigger `prevent_merkle_tampering` strictly prohibits `UPDATE` and `DELETE` on batch and leaf tables.
-5. **Zero-Trust Client Verification**: Framework-free, pure Java verification ported natively to the Android Client SDK (`payflow-client-android`), enabling mobile clients to cryptographically verify ledger inclusion offline without trusting backend servers.
+5. **Zero-Trust Verification**: Framework-free, pure Java verification in `payflow-core` (`MerkleVerifier`), enabling any external auditor or backend verifier to cryptographically verify ledger inclusion without trusting database queries.
 
 ---
 
 ## 2. Canonical Serialization & Domain Separation
 
-To ensure consistent hashing across diverse platforms (backend JVM, Android client, external auditors), double-entry ledger records are canonicalized before hashing.
+To ensure consistent hashing across diverse platforms (backend JVM and external auditors), double-entry ledger records are canonicalized before hashing.
 
 ### Canonical Ledger Entry Format
 A ledger entry is serialized into a pipe-delimited UTF-8 string:

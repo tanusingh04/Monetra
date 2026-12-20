@@ -23,7 +23,6 @@
         <module>payflow-core</module>
         <module>payflow-api</module>
         <module>payflow-worker</module>
-        <module>payflow-client-android</module>
     </modules>
 
     <properties>
