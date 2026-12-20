@@ -10,7 +10,7 @@ spring:
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/payflow_db}
     username: ${SPRING_DATASOURCE_USERNAME:payflow_user}
-    password: ${SPRING_DATASOURCE_PASSWORD:payflow_pass}
+    password: ${SPRING_DATASOURCE_PASSWORD}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 20
@@ -51,7 +51,7 @@ spring:
 
 app:
   jwt:
-    secret: ${APP_JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    secret: ${APP_JWT_SECRET}
     expiration-ms: ${APP_JWT_EXPIRATION_MS:86400000} # 24 hours
   kafka:
     topics:
