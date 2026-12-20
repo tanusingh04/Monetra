@@ -10,7 +10,7 @@ spring:
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/payflow_db}
     username: ${SPRING_DATASOURCE_USERNAME:payflow_user}
-    password: ${SPRING_DATASOURCE_PASSWORD:payflow_pass}
+    password: ${SPRING_DATASOURCE_PASSWORD}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
@@ -46,9 +46,9 @@ app:
       fraud-alerts: fraud-alerts
   alerts:
     webhook:
-      enabled: false
-      url: https://hooks.slack.com/services/mock
-      secret: "payflow-alert-webhook-secret-key-32chars"
+      enabled: ${ALERT_WEBHOOK_ENABLED:false}
+      url: ${ALERT_WEBHOOK_URL:}
+      secret: ${ALERT_WEBHOOK_SECRET:}
       timeout-sec: 5
       max-retries: 3
   outbox:

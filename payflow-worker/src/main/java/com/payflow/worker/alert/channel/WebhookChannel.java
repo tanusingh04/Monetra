@@ -20,6 +20,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.HexFormat;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @Component
 public class WebhookChannel implements AlertChannel {
@@ -29,14 +30,15 @@ public class WebhookChannel implements AlertChannel {
     private final HttpClient httpClient;
     private final ObjectMapper objectMapper;
     private final PayFlowWorkerMetricsService metricsService;
+    private final AtomicBoolean missingSecretWarned = new AtomicBoolean(false);
 
     @Value("${app.alerts.webhook.enabled:false}")
     private boolean enabled = false;
 
-    @Value("${app.alerts.webhook.url:https://hooks.slack.com/services/mock}")
+    @Value("${app.alerts.webhook.url:}")
     private String webhookUrl;
 
-    @Value("${app.alerts.webhook.secret:payflow-alert-webhook-secret-key-32chars}")
+    @Value("${app.alerts.webhook.secret:}")
     private String secret;
 
     @Value("${app.alerts.webhook.timeout-sec:5}")
@@ -68,6 +70,18 @@ public class WebhookChannel implements AlertChannel {
     public boolean deliver(Notification notification) {
         if (!enabled) {
             log.debug("Webhook delivery is disabled; skipping webhook for notification {}", notification.getId());
+            return true;
+        }
+        if (secret == null || secret.isBlank()) {
+            if (missingSecretWarned.compareAndSet(false, true)) {
+                log.warn("ALERT_WEBHOOK_SECRET is empty; disabling webhook alert delivery rather than running unsigned/weak.");
+            }
+            return true;
+        }
+        if (webhookUrl == null || webhookUrl.isBlank()) {
+            if (missingSecretWarned.compareAndSet(false, true)) {
+                log.warn("ALERT_WEBHOOK_URL is empty; disabling webhook alert delivery.");
+            }
             return true;
         }
 

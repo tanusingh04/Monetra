@@ -62,6 +62,23 @@ public class WebhookChannelTest {
     }
 
     @Test
+    @DisplayName("Webhook channel disables delivery when secret is empty even if enabled is true")
+    void testWebhookDisabledWhenSecretEmpty() {
+        webhookChannel.setEnabled(true);
+        webhookChannel.setSecret("");
+
+        Notification notification = new Notification(
+                UUID.randomUUID(), "FRAUD_PROOF", NotificationSeverity.CRITICAL,
+                null, "ROLE_ADMIN", "Title", "Message", "FRAUD_PROOF", "1"
+        );
+
+        boolean delivered = webhookChannel.deliver(notification);
+
+        assertThat(delivered).isTrue();
+        verifyNoInteractions(httpClient);
+    }
+
+    @Test
     @DisplayName("Webhook delivery succeeds on 200 OK with HMAC-SHA256 header")
     void testWebhookDeliverySuccess() throws Exception {
         webhookChannel.setEnabled(true);

@@ -184,7 +184,8 @@ resource "aws_ecs_task_definition" "worker" {
       secrets = [
         { name = "SPRING_DATASOURCE_USERNAME", valueFrom = "${aws_secretsmanager_secret.app_secrets.arn}:POSTGRES_USER::" },
         { name = "SPRING_DATASOURCE_PASSWORD", valueFrom = "${aws_secretsmanager_secret.app_secrets.arn}:POSTGRES_PASSWORD::" },
-        { name = "SPRING_DATA_REDIS_PASSWORD", valueFrom = "${aws_secretsmanager_secret.app_secrets.arn}:REDIS_AUTH_TOKEN::" }
+        { name = "SPRING_DATA_REDIS_PASSWORD", valueFrom = "${aws_secretsmanager_secret.app_secrets.arn}:REDIS_AUTH_TOKEN::" },
+        { name = "ALERT_WEBHOOK_SECRET", valueFrom = "${aws_secretsmanager_secret.app_secrets.arn}:ALERT_WEBHOOK_SECRET::" }
       ]
       logConfiguration = {
         logDriver = "awslogs"

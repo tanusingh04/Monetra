@@ -27,10 +27,11 @@ resource "aws_secretsmanager_secret" "app_secrets" {
 resource "aws_secretsmanager_secret_version" "app_secrets_val" {
   secret_id = aws_secretsmanager_secret.app_secrets.id
   secret_string = jsonencode({
-    POSTGRES_USER     = "payflow_admin"
-    POSTGRES_PASSWORD = random_password.db_password.result
-    REDIS_AUTH_TOKEN  = random_password.redis_auth.result
-    JWT_SECRET        = random_password.jwt_secret.result
-    KAFKA_JAAS_CONFIG = ""
+    POSTGRES_USER        = "payflow_admin"
+    POSTGRES_PASSWORD    = random_password.db_password.result
+    REDIS_AUTH_TOKEN     = random_password.redis_auth.result
+    JWT_SECRET           = random_password.jwt_secret.result
+    KAFKA_JAAS_CONFIG    = ""
+    ALERT_WEBHOOK_SECRET = ""
   })
 }

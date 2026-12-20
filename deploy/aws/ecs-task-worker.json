@@ -46,6 +46,10 @@
         {
           "name": "KAFKA_SASL_JAAS_CONFIG",
           "valueFrom": "${SECRETS_MANAGER_ARN}:KAFKA_JAAS_CONFIG::"
+        },
+        {
+          "name": "ALERT_WEBHOOK_SECRET",
+          "valueFrom": "${SECRETS_MANAGER_ARN}:ALERT_WEBHOOK_SECRET::"
         }
       ],
       "logConfiguration": {
