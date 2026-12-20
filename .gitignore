@@ -9,8 +9,7 @@ target/
 
 # Sensitive Credentials, Environment & Secret Files
 .env
-.env.local
-.env.*.local
+.env.*
 !.env.example
 *.secret
 *.credentials

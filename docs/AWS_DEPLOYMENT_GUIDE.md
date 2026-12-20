@@ -108,7 +108,7 @@ No database passwords, JWT signing keys, or tokens are ever committed to source 
   ├── POSTGRES_USER     -> "payflow_admin"
   ├── POSTGRES_PASSWORD -> "v9#K2x!L8zQp$..." (Random 24 char)
   ├── REDIS_AUTH_TOKEN  -> "d7F1m9P4..." (Random 32 char)
-  ├── JWT_SECRET        -> "404E635266556A58..." (Random 64 char)
+  ├── JWT_SECRET        -> "<generate with openssl rand -base64 48>"
   └── KAFKA_JAAS_CONFIG -> "org.apache.kafka.common.security.scram..."
                     |
                     v (Injected securely at Task Startup via IAM Role)

@@ -209,6 +209,6 @@ docker compose up -d postgres redis kafka prometheus grafana payflow-api payflow
 - **Prometheus UI**: `http://localhost:9090` (Metrics endpoint: `http://localhost:9090/targets`)
 - **Grafana UI**: `http://localhost:3000`
   - **Username**: `admin`
-  - **Password**: `payflow_admin`
+  - **Password**: Value of `GRAFANA_ADMIN_PASSWORD` from your `.env`
   - **Pre-loaded Dashboard**: *Dashboards -> PayFlow -> PayFlow :: Production Distributed Observability*
 - **Worker Actuator**: `http://localhost:8081/actuator/health`

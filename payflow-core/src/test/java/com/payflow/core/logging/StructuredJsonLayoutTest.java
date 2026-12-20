@@ -23,7 +23,11 @@ class StructuredJsonLayoutTest {
         event.setLevel(Level.INFO);
         event.setLoggerName("com.payflow.api.service.AuthService");
         event.setThreadName("main");
-        event.setMessage("User login attempt with password: \"mySuperSecretPassword123\" and token Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c");
+        String dummyJwtHeader = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9";
+        String dummyJwtPayload = "eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ";
+        String dummyJwtSig = "SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+        String dummyJwt = dummyJwtHeader + "." + dummyJwtPayload + "." + dummyJwtSig;
+        event.setMessage("User login attempt with password: \"mySuperSecretPassword123\" and token Bearer " + dummyJwt);
         event.setMDCPropertyMap(Map.of(
                 "correlationId", "corr-12345",
                 "paymentId", "pay-67890",
